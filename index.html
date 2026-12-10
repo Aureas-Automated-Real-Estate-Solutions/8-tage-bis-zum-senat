@@ -1,57 +1,109 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#0d0d0d">
-<title>8 Tage bis zum Senat · aureas</title>
-<style>
-@font-face{font-family:Switzer;src:url(assets/switzer-400.woff2) format('woff2');font-style:normal;font-weight:400;font-display:swap}
-:root{color-scheme:dark;--ink:#0d0d0d;--paper:#fdfcfa;--gold:#cfab59;--line:#47453d;font:400 16px/1.3 Switzer,Arial,sans-serif;background:var(--ink);color:var(--paper)}
-*{box-sizing:border-box}body{margin:0}button,a{font:inherit;color:inherit}button{padding:0;border:0;cursor:pointer}button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:5px}button{line-height:1.2}button[hidden], [hidden]{display:none!important}
-.page{width:min(100%,1540px);margin:0 auto;padding:0 clamp(16px,3.8vw,60px) 16px}header{height:clamp(55px,8vh,90px);display:flex;align-items:center;justify-content:space-between}.wordmark{width:106px;height:auto;display:block}.file-link{font-size:14px;color:#c6c4be;text-decoration:none;display:inline-flex;align-items:center;gap:9px}.file-link:hover,.skip:hover{text-decoration:underline;text-underline-offset:4px}
-.stage{position:relative;width:100%;max-height:calc(100svh - clamp(55px,8vh,90px) - 16px);aspect-ratio:16/9;margin:auto;overflow:hidden;background:#151514;isolation:isolate}.stage>video{width:100%;height:100%;display:block;object-fit:contain;background:#0d0d0d}.cover,.fork{position:absolute;inset:0}.cover{background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.23) 62%,rgba(0,0,0,.1)),url(assets/anruf.jpg) center/cover no-repeat;display:flex;align-items:flex-end}.intro{padding:clamp(24px,5vw,78px);padding-bottom:clamp(27px,5vw,80px)}h1,h2,p{margin:0}h1{font-size:clamp(42px,7.45vw,120px);font-weight:400;letter-spacing:-.057em;line-height:.96;margin:0 0 clamp(22px,3.3vw,48px)}.play{border:1px solid rgba(253,252,250,.78);background:rgba(13,13,13,.18);color:var(--paper);border-radius:100px;padding:13px 20px;display:inline-flex;align-items:center;gap:12px;font-size:16px}.play:hover{border-color:var(--gold)}.triangle{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--gold)}
-.fork{display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.4vw,38px);padding:clamp(20px,4.4vw,76px);background:linear-gradient(155deg,#1f1f1c,#101010 76%);overflow:auto}.fork h2{font-size:clamp(30px,4.7vw,72px);line-height:1;letter-spacing:-.048em;font-weight:400}.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,25px)}.option{text-align:left;background:none;display:flex;flex-direction:column;gap:12px;justify-content:start;color:var(--paper)}.option img{width:100%;height:auto;aspect-ratio:1.82;object-fit:cover;display:block;border:1px solid #555144;transition:border-color .16s}.option:hover img,.option:focus-visible img{border-color:var(--gold)}.option span{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:clamp(16px,1.8vw,27px);letter-spacing:-.025em}.arrow{font-style:normal;color:var(--gold);font-size:1.04em}.skip{align-self:flex-start;font-size:16px;display:inline-flex;gap:.7em;align-items:center;background:none;color:#d2d0ca;min-height:38px}.back{position:absolute;top:16px;right:16px;z-index:1;font-size:14px;color:var(--paper);background:rgba(13,13,13,.82);padding:10px 15px;border-radius:99px}.back:hover{color:var(--gold)}.fault{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;background:var(--ink);padding:30px}
-@media(max-aspect-ratio:1/1){.page{padding:0 0 max(0px,env(safe-area-inset-bottom))}header{height:53px;padding:0 18px}.wordmark{width:90px}.file-link{font-size:13px}.stage{width:min(100%,calc((100svh - 53px)*9/16));max-height:none;aspect-ratio:9/16}.cover{background-position:55% center}.intro{padding:9% 7% 13%}h1{font-size:clamp(42px,12.5vw,92px)}.fork{padding:8% 7%;gap:4.4%}.fork h2{font-size:clamp(29px,7.5vw,55px)}.options{grid-template-columns:1fr;gap:12px}.option{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:12px;padding:0;min-height:58px}.option img{aspect-ratio:1.55}.option span{font-size:clamp(16px,4.4vw,25px)}.skip{font-size:15px}.back{top:10px;right:10px}}@media(max-height:485px) and (min-aspect-ratio:1/1){header{height:36px}.wordmark{width:74px}.stage{max-height:calc(100svh - 40px)}.fork{padding:12px 5%;gap:10px}.fork h2{font-size:28px}.option{gap:4px}.option img{max-height:16vh}.skip{min-height:25px;font-size:14px}.intro{padding:22px}h1{font-size:45px;margin-bottom:14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-/* The three sites share the crop, horizon and spacing of the film's location sequence. */
-.fork{padding:clamp(22px,4.7vw,72px);gap:clamp(20px,2.5vw,37px);background:#101010}
-.fork h2{font-size:clamp(32px,4.45vw,69px);letter-spacing:-.047em}
-.options{gap:clamp(5px,.59vw,10px)}
-.option{display:block;position:relative;isolation:isolate;overflow:hidden;background:#22221f;aspect-ratio:1.33;min-width:0}
-.option[data-path="berlin"] img{object-position:50% 90%}.option[data-path="hafen"] img{object-position:36% 54%}.option img{height:100%;width:100%;aspect-ratio:auto;border:0;object-fit:cover;display:block;transition:transform .55s ease}
-.option::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent 49%,rgba(8,8,8,.13) 61%,rgba(8,8,8,.73) 100%)}
-.option span{z-index:1;position:absolute;bottom:clamp(12px,1.45vw,22px);left:clamp(12px,1.2vw,21px);right:clamp(12px,1.2vw,21px);width:auto;color:#fdfcfa;font-size:clamp(17px,1.68vw,28px);letter-spacing:-.022em;line-height:1.07;display:block}
-.option span::before{content:"";display:block;width:23px;height:2px;background:#cfab59;margin-bottom:10px}
-.option .arrow{font-size:.81em;position:absolute;right:0;bottom:1px;opacity:0;transform:translateX(-3px);transition:transform .18s ease,opacity .18s ease}
-.option:is(:hover,:focus-visible) .arrow{opacity:1;transform:translateX(0)}.option:focus-visible{outline:2px solid #cfab59;outline-offset:2px}.option:hover img{transform:scale(1.018)}
-@media(max-aspect-ratio:1/1){.fork{padding:6% 6%;gap:3%}.fork h2{font-size:clamp(27px,7vw,50px)}.options{display:grid;grid-template-columns:1fr;gap:5px}.option{width:100%;aspect-ratio:2.75;min-height:0}.option img{height:100%;aspect-ratio:auto}.option span{bottom:9px;left:14px;right:14px;font-size:clamp(16px,4.5vw,23px)}.option span::before{width:20px;margin-bottom:5px}.skip{min-height:38px}}
-@media(max-height:485px) and (min-aspect-ratio:1/1){.fork{padding:10px 5%;gap:9px}.fork h2{font-size:26px}.option{aspect-ratio:2.1}.option img{max-height:none}.option span{font-size:14px;bottom:7px;left:10px}.option span::before{height:1px;margin-bottom:4px}.skip{min-height:26px}}
-@media(prefers-reduced-motion:reduce){.option:hover img{transform:none}.option .arrow{transform:none}}
-.source{padding:11px 0 4px;text-align:right;font-size:12px}.source a{color:#aba9a0;text-decoration:none}.source a:hover{text-decoration:underline;text-underline-offset:3px}@media(max-aspect-ratio:1/1){.source{padding:9px 18px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>8 Tage bis zum Senat · aureas</title>
+  <style>
+    @font-face {
+      font-family: Switzer;
+      src: url("assets/switzer-400.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --ink: #0d0d0d;
+      --paper: #fdfcfa;
+      --gold: #cfab59;
+      --header: clamp(55px, 8vh, 90px);
+      font: 400 16px/1.3 Switzer, Arial, sans-serif;
+      color: var(--paper);
+      background: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body, h1, p { margin: 0; }
+    [hidden] { display: none !important; }
+    a, button { font: inherit; color: inherit; }
+    a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .page { width: min(100%, 1540px); margin: auto; padding: 0 clamp(16px, 3.8vw, 60px) 12px; }
+    header { height: var(--header); display: flex; align-items: center; justify-content: space-between; }
+    .wordmark { display: block; width: 106px; height: auto; }
+    .file-link, footer a { color: #c6c4be; text-decoration: none; }
+    .file-link { font-size: 14px; }
+    .file-link:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .stage {
+      --ratio: 1.7777778;
+      position: relative;
+      margin: auto;
+      width: min(100%, calc((100vh - var(--header) - 16px) * var(--ratio)));
+      width: min(100%, calc((100svh - var(--header) - 16px) * var(--ratio)));
+      aspect-ratio: var(--ratio);
+      overflow: hidden;
+      background: #151514;
+    }
+    .stage.portrait { --ratio: .5625; }
+    video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--ink); }
+    .cover, .fault { position: absolute; inset: 0; display: flex; }
+    .cover {
+      align-items: flex-end;
+      background: linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,.23) 62%, rgba(0,0,0,.1)), url("assets/anruf.jpg") center/cover;
+    }
+    .intro { padding: clamp(24px, 5vw, 78px); }
+    h1 { margin-bottom: clamp(22px, 3.3vw, 48px); font-size: clamp(42px, 7.45vw, 120px); line-height: .96; letter-spacing: -.057em; font-weight: 400; }
+    .play {
+      display: inline-flex; align-items: center; gap: 12px; padding: 13px 20px; font-size: 16px;
+      border: 1px solid rgba(253,252,250,.78); background: rgba(13,13,13,.18); border-radius: 100px; text-decoration: none; cursor: pointer;
+    }
+    .play:hover { border-color: var(--gold); }
+    .triangle { border-block: 5px solid transparent; border-left: 8px solid var(--gold); }
+    .fault { flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; background: var(--ink); }
+    footer { padding: 11px 0 4px; text-align: right; font-size: 12px; }
+    @media (max-aspect-ratio: 1/1) {
+      :root { --header: 53px; }
+      .page { padding: 0 0 env(safe-area-inset-bottom); }
+      header { padding: 0 18px; }
+      .wordmark { width: 90px; }
+      .file-link { font-size: 13px; }
+      .cover { background-position: 55% center; }
+      .intro { padding: 9% 7% 13%; }
+      h1 { font-size: clamp(42px, 12.5vw, 92px); }
+      footer { padding: 9px 18px; }
+    }
+    @media (max-height: 485px) and (min-aspect-ratio: 1/1) {
+      :root { --header: 36px; }
+      .wordmark { width: 74px; }
+      .intro { padding: 22px; }
+      h1 { font-size: 45px; margin-bottom: 14px; }
+    }
+  </style>
 </head>
 <body>
-<div class="page">
-<header><img class="wordmark" src="assets/aureas.png" alt="aureas"><a class="file-link" id="open-file" href="./8 Tage bis zum Senat.mp4" target="_blank" rel="noopener">Filmdatei öffnen <span aria-hidden="true">↗</span></a></header>
-<main class="stage" aria-label="Interaktiver Film: 8 Tage bis zum Senat">
-<video id="film" controls playsinline preload="metadata" poster="assets/anruf.jpg" aria-label="8 Tage bis zum Senat"></video>
-<section class="cover" id="cover"><div class="intro"><h1>8 Tage bis<br>zum Senat.</h1><button type="button" class="play" id="start"><span class="triangle" aria-hidden="true"></span>Film abspielen</button></div></section>
-<button type="button" class="back" id="leave" hidden>Zum Hauptfilm <span aria-hidden="true">→</span></button>
-<section class="fork" id="fork" aria-labelledby="fork-title" role="dialog" aria-modal="true" hidden>
-<h2 id="fork-title">Welches Grundstück?</h2>
-<div class="options">
-<button type="button" class="option" data-path="berlin"><img src="assets/berlin.jpg" alt=""><span>Innenstadt <i class="arrow" aria-hidden="true">→</i></span></button>
-<button type="button" class="option" data-path="wiese"><img src="assets/wiese.jpg" alt=""><span>Wiese am Stadtrand <i class="arrow" aria-hidden="true">→</i></span></button>
-<button type="button" class="option" data-path="hafen"><img src="assets/hafen.jpg" alt=""><span>Stadthafen <i class="arrow" aria-hidden="true">→</i></span></button>
-</div>
-<button type="button" id="continue" class="skip">Film fortsetzen <span class="arrow" aria-hidden="true">→</span></button>
-</section>
-<div class="fault" id="fault" role="alert" hidden><p>Die Filmdatei lässt sich nicht laden.</p><button type="button" class="play" id="retry">Erneut versuchen</button><button type="button" class="skip" id="fault-return" hidden>Zum Hauptfilm →</button></div>
-</main><footer class="source"><a href="./Bildnachweise.html">Bildnachweise</a></footer></div>
-<!-- Captions embedded for file:// browsers that restrict sibling WebVTT files. -->
-<script type="text/vtt" id="vtt-main">
+  <div class="page">
+    <header>
+      <img class="wordmark" src="assets/aureas.png" alt="aureas">
+      <a class="file-link" id="open-file" href="./aureas-8-tage-bis-zum-senat-web-720p.mp4" target="_blank" rel="noopener">Filmdatei öffnen <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="stage" aria-label="8 Tage bis zum Senat">
+      <video id="film" controls playsinline preload="auto" poster="assets/anruf.jpg" aria-label="8 Tage bis zum Senat" inert>
+        <track kind="subtitles" label="Deutsch" srclang="de" id="captions">
+      </video>
+      <div class="cover" id="cover">
+        <div class="intro">
+          <h1>8 Tage bis<br>zum Senat.</h1>
+          <a class="play" id="start" href="./aureas-8-tage-bis-zum-senat-web-720p.mp4"><span class="triangle" aria-hidden="true"></span>Film abspielen</a>
+        </div>
+      </div>
+      <div class="fault" id="fault" role="alert" hidden>
+        <p>Der Film konnte nicht geladen werden.</p>
+        <button class="play" type="button" id="retry">Erneut versuchen</button>
+      </div>
+    </main>
+    <footer><a href="./Bildnachweise.html">Bildnachweise</a></footer>
+  </div>
+  <script type="text/vtt" id="offline-captions">
 WEBVTT
 
 00:00:00.765 --> 00:00:03.945
@@ -160,162 +212,54 @@ und eine Frist?
 
 00:01:36.482 --> 00:01:37.933
 Schicken Sie uns die Adresse.
-</script>
-<script type="text/vtt" id="vtt-berlin">
-WEBVTT
+  </script>
+  <script>
+    const video = document.getElementById('film');
+    const cover = document.getElementById('cover');
+    const fault = document.getElementById('fault');
+    const link = document.getElementById('open-file');
+    const start = document.getElementById('start');
+    const retry = document.getElementById('retry');
+    const captions = document.getElementById('captions');
+    const portrait = matchMedia('(max-aspect-ratio: 1/1)').matches;
+    const connection = navigator.connection;
+    const compact = connection && (connection.saveData ||
+      ['slow-2g', '2g'].includes(connection.effectiveType) || connection.downlink < 1.1);
 
-00:00:00.470 --> 00:00:03.320
-Hier ging es um ein Grundstück
-mitten in Berlin.
-</script>
-<script type="text/vtt" id="vtt-wiese">
-WEBVTT
+    // Keep the selected file for the whole viewing session, including device rotation.
+    const standardFile = portrait ? './aureas-8-tage-bis-zum-senat-web-hoch.mp4' : './aureas-8-tage-bis-zum-senat-web-720p.mp4';
+    const compactFile = portrait ? 'assets/film-spar-hoch.mp4' : 'assets/film-spar-quer.mp4';
+    document.querySelector('.stage').classList.toggle('portrait', portrait);
+    video.src = compact ? compactFile : standardFile;
+    link.href = start.href = video.src;
+    if (location.protocol === 'file:') {
+      const vtt = document.getElementById('offline-captions').textContent.trim() + '\n';
+      captions.src = URL.createObjectURL(new Blob([vtt], {type: 'text/vtt;charset=utf-8'}));
+    } else {
+      captions.src = './Untertitel.vtt';
+    }
 
-00:00:00.436 --> 00:00:04.138
-Am Stadtrand geht die Bebauung
-in eine offene Wiese über.
-
-00:00:04.154 --> 00:00:06.961
-Welche Nutzung würde hier
-zur Nachbarschaft passen?
-
-00:00:09.132 --> 00:00:11.725
-Und wie ließe sich das
-Grundstück erschließen?
-
-00:00:11.741 --> 00:00:16.413
-Wo wäre eine Zufahrt möglich, und wie
-weit ist es bis zu den nächsten Leitungen?
-
-00:00:16.921 --> 00:00:18.542
-Schicken Sie uns die Adresse.
-</script>
-<script type="text/vtt" id="vtt-hafen">
-WEBVTT
-
-00:00:00.434 --> 00:00:03.223
-Eine freie Fläche am alten Stadthafen.
-
-00:00:03.239 --> 00:00:05.053
-Hier zählt jeder Meter.
-
-00:00:07.516 --> 00:00:09.717
-Welche Höhe passt zur Nachbarschaft?
-
-00:00:09.733 --> 00:00:12.000
-Wie viel Abstand müsste man halten?
-
-00:00:12.016 --> 00:00:14.219
-Und wo bliebe Platz für Stellplätze?
-
-00:00:16.847 --> 00:00:18.412
-Schicken Sie uns die Adresse.
-</script>
-<script>
-'use strict';
-const video = document.getElementById('film');
-const cover = document.getElementById('cover');
-const fork = document.getElementById('fork');
-const leave = document.getElementById('leave');
-const fault = document.getElementById('fault');
-const fileLink = document.getElementById('open-file');
-const orientation = matchMedia('(max-aspect-ratio:1/1)');
-const pivot = 81.5;
-const clips = {
-  main: ['./8 Tage bis zum Senat.mp4','./8 Tage bis zum Senat - Hochformat.mp4'],
-  berlin: ['assets/innenstadt.mp4','assets/innenstadt-hoch.mp4'],
-  wiese: ['./Kurzfassungen/Short B – Wiese am Stadtrand.mp4'],
-  hafen: ['./Kurzfassungen/Short C – Baulücke am Hafen.mp4']
-};
-let mode='main', currentSrc='', activeTrack, trackKey='', showing=false;
-let armed=true, choosing=false, moving=false, started=false, revision=0;
-let lastRequest={mode:'main',time:0,play:false};
-function resource(kind) {
-  const list=clips[kind];
-  return new URL(orientation.matches && list.length===2?list[1]:list[0],location.href).href;
-}
-function installCaptions(kind) {
-  const key=kind;
-  if(trackKey===key) return;
-  if(activeTrack) { showing=activeTrack.track.mode==='showing'; activeTrack.remove(); }
-  const element=document.createElement('track');
-  element.kind='subtitles'; element.label='Deutsch'; element.srclang='de';
-  const captionData=document.getElementById('vtt-'+key).textContent.trim()+'\n';
-  const local=URL.createObjectURL(new Blob([captionData],{type:'text/vtt;charset=utf-8'}));
-  element.src=key==='main' && location.protocol!=='file:'?'./Untertitel.vtt':local;
-  element.addEventListener('error',()=>{ if(element.src!==local) element.src=local; },{once:true});
-  if(activeTrack) URL.revokeObjectURL(activeTrack.dataset.local);
-  element.dataset.local=local; video.append(element); activeTrack=element; trackKey=key;
-  element.track.mode=showing?'showing':'disabled';
-}
-function focusPlayer(){ video.focus({preventScroll:true}); }
-function safePlay(){ const p=video.play(); if(p) p.catch(()=>{}); }
-function navigate(nextMode,time,play=true,force=false) {
-  const token=++revision; lastRequest={mode:nextMode,time,play}; moving=true; choosing=false;
-  mode=nextMode; fork.hidden=true; fault.hidden=true; video.inert=!started; fileLink.inert=false;
-  leave.hidden=nextMode==='main'; fileLink.href=resource('main');
-  const next=resource(mode); const changing=next!==currentSrc || force;
-  if(changing) {video.pause(); currentSrc=next; video.src=next;}
-  installCaptions(mode);
-  function positioned(){if(token!==revision) return;moving=false;if(play)safePlay();}
-  function loaded(){
-    if(token!==revision) return;
-    const target=Math.min(time,Math.max(0,video.duration-.04));
-    if(!Number.isFinite(target)||Math.abs(video.currentTime-target)<.04){positioned();return;}
-    video.addEventListener('seeked',positioned,{once:true});video.currentTime=target;
-  }
-  if(changing || video.readyState<1){video.addEventListener('loadedmetadata',loaded,{once:true});if(changing)video.load();}
-  else loaded();
-}
-function resume(){armed=false;navigate('main',pivot);focusPlayer();}
-function openChoices(){
-  if(choosing)return;
-  choosing=true; armed=false; video.pause();
-  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-  if(video.webkitDisplayingFullscreen && video.webkitExitFullscreen)video.webkitExitFullscreen();
-  video.inert=true;fileLink.inert=true;leave.hidden=true;fork.hidden=false;
-  fork.querySelector('button').focus({preventScroll:true});
-}
-function checkTime(at){
-  if(moving || choosing || !started)return;
-  if(mode==='main' && armed && at>=pivot)openChoices();
-  else if(mode==='berlin' && at>=5)resume();
-  else if((mode==='wiese'||mode==='hafen') && at>=16.625)resume();
-}
-video.addEventListener('timeupdate',()=>checkTime(video.currentTime));
-if(video.requestVideoFrameCallback){
-  function onFrame(_,data){checkTime(data.mediaTime+((mode==='wiese'||mode==='hafen')?1/24+.001:1/48)); video.requestVideoFrameCallback(onFrame);}
-  video.requestVideoFrameCallback(onFrame);
-}
-function rearmBeforePivot(){if(mode==='main'&&!choosing&&video.currentTime<pivot-.03)armed=true;}
-video.addEventListener('seeking',rearmBeforePivot);
-video.addEventListener('seeked',rearmBeforePivot);
-video.addEventListener('play',()=>{if(choosing)video.pause();});
-video.addEventListener('ended',()=>{if(mode!=='main')resume();else armed=true;});
-video.addEventListener('error',()=>{
-  moving=false; if(!started)return;fault.hidden=false; document.getElementById('fault-return').hidden=mode==='main';
-  document.getElementById('retry').focus({preventScroll:true});
-});
-document.getElementById('start').addEventListener('click',()=>{
-  started=true;cover.hidden=true;video.inert=false;focusPlayer();
-  if(video.error)navigate('main',0,true,true);else if(moving){ lastRequest.play=true;safePlay(); }else safePlay();
-});
-fork.querySelectorAll('[data-path]').forEach(button=>button.addEventListener('click',()=>{
-  const next=button.dataset.path;navigate(next,0);focusPlayer();
-}));
-document.getElementById('continue').addEventListener('click',resume);leave.addEventListener('click',resume);
-document.getElementById('fault-return').addEventListener('click',resume);
-document.getElementById('retry').addEventListener('click',()=>navigate(lastRequest.mode,lastRequest.time,true,true));
-fork.addEventListener('keydown',event=>{
-  if(event.key==='Escape'){event.preventDefault();resume();return;}
-  if(event.key!=='Tab')return;const buttons=[...fork.querySelectorAll('button')];const first=buttons[0],last=buttons[buttons.length-1];
-  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
-  if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
-});
-orientation.addEventListener('change',()=>{
-  fileLink.href=resource('main');if(choosing || clips[mode].length===1)return;
-  navigate(mode,video.currentTime||0,started&&!video.paused);
-});
-navigate('main',0,false);
-</script>
-</body></html>
+    function showFault() {
+      if (!cover.hidden) return;
+      fault.hidden = false;
+      retry.focus({preventScroll: true});
+    }
+    function playFilm() {
+      cover.hidden = true;
+      fault.hidden = true;
+      video.inert = false;
+      video.focus({preventScroll: true});
+      if (video.error) video.load();
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') showFault();
+      });
+    }
+    start.addEventListener('click', event => {
+      event.preventDefault();
+      playFilm();
+    });
+    retry.addEventListener('click', playFilm);
+    video.addEventListener('error', showFault);
+  </script>
+</body>
+</html>
